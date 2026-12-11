@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Registro de OT – Mantención de equipos</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f5c78">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#eef1f3;--surface:#fff;--ink:#1b2a33;--muted:#5d6e78;--line:#d3dbe0;--accent:#0f5c78;--accent-ink:#fff;--ok:#1d7a4d;--warn:#b86e00;--danger:#b3261e}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#12191e;--surface:#1b252c;--ink:#e6edf1;--muted:#93a4ae;--line:#2d3b44;--accent:#4cb4d8;--accent-ink:#0b1a21;--ok:#4fc58a;--warn:#e5a23c;--danger:#f08a82}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#12191e;--surface:#1b252c;--ink:#e6edf1;--muted:#93a4ae;--line:#2d3b44;--accent:#4cb4d8;--accent-ink:#0b1a21;--ok:#4fc58a;--warn:#e5a23c;--danger:#f08a82}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.45 Barlow,system-ui,Arial,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:16px}
+h1{font:700 28px/1.1 "Barlow Condensed",Arial Narrow,sans-serif;margin:4px 0 14px;letter-spacing:.3px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+input,select,textarea,button{font:inherit;color:var(--ink)}
+input,select,textarea{width:100%;padding:14px 12px;font-size:18px;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.bar input{flex:1 1 220px}.bar select{flex:0 1 190px;width:auto}
+button{cursor:pointer;border:1px solid var(--line);background:var(--surface);padding:13px 16px;min-height:50px;font-size:18px;border-radius:8px;font-weight:600}
+button.pri{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+button.del{color:var(--danger)}
+.count{color:var(--muted);font-size:14px;margin:0 0 8px}
+.card{display:block;width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:6px;padding:12px 14px;margin-bottom:8px}
+.card .top{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.num{font:700 26px/1 "Barlow Condensed",Arial Narrow,sans-serif}
+.eq{font-weight:600}.meta{color:var(--muted);font-size:14px;margin-top:4px}
+.badge{font-size:13px;font-weight:600;padding:2px 9px;border-radius:99px;border:1px solid currentColor;white-space:nowrap}
+.s-fin{color:var(--ok)}.s-mid{color:var(--warn)}.s-ini{color:var(--accent)}
+.card.fin{border-left-color:var(--ok)}.card.mid{border-left-color:var(--warn)}
+.empty{padding:28px 12px;text-align:center;color:var(--muted)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid .full{grid-column:1/-1}
+label{display:block;font-size:14px;color:var(--muted);margin-bottom:3px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.kv{display:flex;gap:18px;flex-wrap:wrap;margin:8px 0 4px}
+.kv b{display:block;font:700 22px/1.1 "Barlow Condensed",Arial Narrow,sans-serif}
+.kv span{font-size:13px;color:var(--muted)}
+.tl{list-style:none;margin:10px 0 0;padding:0 0 0 14px;border-left:2px solid var(--line)}
+.tl li{position:relative;padding:0 0 14px 14px}
+.tl li::before{content:"";position:absolute;left:-22px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--accent)}
+.tl .d{font-size:13px;color:var(--muted)}
+h2{font:700 20px/1.2 "Barlow Condensed",Arial Narrow,sans-serif;margin:0 0 8px}
+.hint{font-size:13px;color:var(--muted);margin-top:14px}
+.wrap{padding-bottom:110px}
+button.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));min-height:58px;padding:0 24px;font-size:20px;border-radius:30px;box-shadow:0 4px 14px rgba(0,0,0,.3);z-index:5}
+progress{width:100%;height:8px;margin:8px 0;accent-color:var(--accent)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(92px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:13px 22px;border-radius:26px;font-weight:600;z-index:9}
+@media (max-width:520px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+var KEY="registro_ot_v1";
+var ESTADOS=["Recepción","Desarmado","Limpieza","Inspección","Cambio de placas","Armado","Prueba hidráulica","Listo para despacho","Despachado"];
+var ots=[],sel=null,mode="list",q="",fil="",confirmDel=false;
+function load(){try{var r=localStorage.getItem(KEY);if(r)ots=JSON.parse(r)||[]}catch(e){ots=[]}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(ots))}catch(e){}}
+var col=null,live=false;
+var DB_URL="https://trazabilidad-de-equipos-domo-default-rtdb.firebaseio.com";
+function put(o){return fetch(DB_URL+"/ots/"+o.id+".json",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(o)}).then(function(r){if(!r.ok)throw 0;return r})}
+function norm(o){if(!o)return null;o.hist=Array.isArray(o.hist)?o.hist:Object.values(o.hist||{});return o}
+function pull(){return fetch(DB_URL+"/ots.json").then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){return Object.values(d||{}).map(norm)})}
+function persist(o){if(col){put(JSON.parse(JSON.stringify(o))).catch(function(){msg("No se pudo guardar en línea.")})}else save()}
+function aplica(o,h,f){o.hist.push(h);o.estado=h.estado;o.medida=h.medida;o.placas=h.placas;o.upd=f}
+function avance(o,h,f){
+ if(!col){aplica(o,h,f);save();render();toast("✔ Avance guardado");return}
+ fetch(DB_URL+"/ots/"+o.id+".json").then(function(r){return r.json()}).then(function(d){var cur=norm(d||JSON.parse(JSON.stringify(o)));aplica(cur,h,f);return put(cur).then(function(){var i=ots.findIndex(function(x){return x.id===cur.id});if(i>-1)ots[i]=cur;else ots.push(cur);render();toast("✔ Avance guardado")})}).catch(function(){var e=document.getElementById("uerr");if(e)e.textContent="No se pudo guardar. Revisa tu conexión e inténtalo de nuevo."})}
+function busy(){var a=document.activeElement;return !!(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))||mode=="new"||(mode=="det"&&v("u_nota")!=="")}
+function refresh(){var a=document.activeElement;
+ if(a&&a.id==="q"){var p=a.selectionStart;render();var n=document.getElementById("q");if(n){n.focus();n.setSelectionRange(p,p)}return}
+ if(!busy())render()}
+function sig(e){var i=ESTADOS.indexOf(e);return ESTADOS[Math.min(i+1,ESTADOS.length-1)]}
+function prog(e){return '<progress max="'+(ESTADOS.length-1)+'" value="'+ESTADOS.indexOf(e)+'"></progress>'}
+function toast(t){var d=document.createElement("div");d.className="toast";d.textContent=t;document.body.appendChild(d);setTimeout(function(){d.remove()},2500)}
+function who(){try{return localStorage.getItem(KEY+"_quien")||""}catch(e){return""}}
+function setWho(n){try{localStorage.setItem(KEY+"_quien",n)}catch(e){}}
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function hoy(){var d=new Date();return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
+function fmt(f){if(!f)return"";var p=f.split("-");return p.length==3?p[2]+"/"+p[1]+"/"+p[0]:f}
+function cls(e){return e=="Despachado"||e=="Listo para despacho"?"fin":(e=="Recepción"?"ini":"mid")}
+function find(id){return ots.filter(function(o){return o.id===id})[0]}
+function opts(cur){return ESTADOS.map(function(e){return'<option'+(e==cur?" selected":"")+'>'+e+'</option>'}).join("")}
+function texto(o){return [o.ot,o.equipo,o.cliente,o.estado,o.medida,o.placas].concat(o.hist.map(function(h){return h.nota+" "+h.estado+" "+h.medida+" "+h.placas+" "+(h.quien||"")})).join(" ").toLowerCase()}
+
+function vList(){
+ var t=q.toLowerCase().split(/\s+/).filter(Boolean);
+ var rs=ots.filter(function(o){if(fil&&o.estado!=fil)return false;var x=texto(o);return t.every(function(w){return x.indexOf(w)>-1})});
+ rs.sort(function(a,b){return b.upd>a.upd?1:-1});
+ var h='<h1>Registro de OT</h1><div class="bar"><input id="q" type="search" placeholder="Buscar: número de OT, equipo, medida, nota…" value="'+esc(q)+'"><select id="fil"><option value="">Todos los estados</option>'+ESTADOS.map(function(e){return'<option'+(e==fil?" selected":"")+'>'+e+'</option>'}).join("")+'</select><button class="pri fab" data-a="new">+ Nueva OT</button></div>';
+ h+='<p class="count">'+rs.length+' de '+ots.length+' OT guardadas. Para continuar una OT existente, tócala en la lista; no uses «Nueva OT».</p>';
+ if(!rs.length)h+='<div class="empty">'+(ots.length?"Ninguna OT coincide con la búsqueda.":"Aún no hay OT. Toca «Nueva OT» para registrar la primera recepción.")+'</div>';
+ rs.forEach(function(o){h+='<button class="card '+cls(o.estado)+'" data-a="open" data-id="'+o.id+'"><div class="top"><span class="num">OT '+esc(o.ot)+'</span><span class="badge s-'+cls(o.estado)+'">'+esc(o.estado)+'</span></div><div class="eq">'+esc(o.equipo)+'</div>'+prog(o.estado)+'<div class="meta">Medida de cierre: '+esc(o.medida||"–")+' · Placas: '+esc(o.placas||"–")+' · Últ. cambio: '+fmt(o.upd)+'</div><div class="meta" style="color:var(--accent);font-weight:600">Toca aquí para registrar el siguiente avance (desarme, limpieza, etc.)</div></button>'});
+ h+='<div class="row"><button data-a="csv">Descargar CSV</button><button data-a="bak">Copiar respaldo</button><button data-a="rest">Restaurar respaldo</button></div><div id="msg" class="hint">'+(live?"Datos compartidos: todos los que abren esta app ven las mismas OT.":"Sin conexión compartida: los datos se guardan solo en este dispositivo.")+' Descarga un respaldo de vez en cuando.</div>';
+ return h}
+
+function vNew(){
+ return '<h1>Nueva OT · Recepción</h1><div class="panel"><div class="grid"><div><label>Número de OT</label><input id="f_ot" inputmode="numeric"></div><div><label>Fecha de recepción</label><input id="f_fecha" type="date" value="'+hoy()+'"></div><div class="full"><label>Equipo</label><input id="f_eq" placeholder="Ej: TR intercambiador de placas"></div><div class="full"><label>Cliente (opcional)</label><input id="f_cli"></div><div><label>Medida de cierre</label><input id="f_med" inputmode="decimal"></div><div><label>Cantidad de placas</label><input id="f_pl" inputmode="numeric"></div><div class="full"><label>Registrado por</label><input id="f_quien" placeholder="Nombre de quien ingresa" value="'+esc(who())+'"></div><div class="full"><label>Observaciones de recepción</label><textarea id="f_nota" rows="3"></textarea></div></div><div id="err" class="hint" style="color:var(--danger)"></div><div class="row"><button class="pri" data-a="create">Guardar recepción</button><button data-a="back">Cancelar</button></div></div>'}
+
+function vDet(){
+ var o=find(sel);if(!o)return vList();
+ var h='<div class="bar"><button data-a="back">Volver</button></div><div class="panel"><div class="top" style="display:flex;justify-content:space-between;gap:8px;align-items:baseline"><span class="num" style="font-size:34px">OT '+esc(o.ot)+'</span><span class="badge s-'+cls(o.estado)+'">'+esc(o.estado)+'</span></div><div class="eq">'+esc(o.equipo)+(o.cliente?' · '+esc(o.cliente):"")+'</div>'+prog(o.estado)+'<div class="kv"><div><b>'+esc(o.medida||"–")+'</b><span>Medida de cierre actual</span></div><div><b>'+esc(o.placas||"–")+'</b><span>Placas actuales</span></div><div><b>'+fmt(o.fecha)+'</b><span>Recepción</span></div></div></div>';
+ h+='<div class="panel"><h2>Registrar avance</h2><p class="meta" style="margin:0 0 10px">Ya dejamos marcado el siguiente paso. Cámbialo solo si es necesario.</p><div class="grid"><div><label>Estado</label><select id="u_est">'+opts(sig(o.estado))+'</select></div><div><label>Fecha</label><input id="u_fecha" type="date" value="'+hoy()+'"></div><div><label>Medida de cierre</label><input id="u_med" inputmode="decimal" value="'+esc(o.medida)+'"></div><div><label>Cantidad de placas</label><input id="u_pl" inputmode="numeric" value="'+esc(o.placas)+'"></div><div class="full"><label>Registrado por</label><input id="u_quien" placeholder="Nombre de quien ingresa" value="'+esc(who())+'"></div><div class="full"><label>¿Qué se hizo?</label><textarea id="u_nota" rows="3" placeholder="Qué se hizo, qué se cambió, cómo queda…"></textarea></div></div><div id="uerr" class="hint" style="color:var(--danger)"></div><div class="row"><button class="pri" data-a="add">Agregar al historial</button></div></div>';
+ h+='<div class="panel"><h2>Historial</h2><ul class="tl">';
+ o.hist.slice().reverse().forEach(function(x){h+='<li><div class="d">'+fmt(x.f)+(x.quien?' · '+esc(x.quien):"")+'</div><div><b>'+esc(x.estado)+'</b> · Medida '+esc(x.medida||"–")+' · Placas '+esc(x.placas||"–")+'</div>'+(x.nota?'<div>'+esc(x.nota)+'</div>':"")+'</li>'});
+ h+='</ul></div><div class="row">'+(confirmDel?'<button class="del" data-a="del2">Sí, eliminar esta OT</button><button data-a="nodel">Cancelar</button>':'<button class="del" data-a="del">Eliminar OT</button>')+'</div>';
+ return h}
+
+function render(){
+ var a=document.getElementById("app");
+ a.innerHTML=mode=="new"?vNew():mode=="det"?vDet():vList();
+ var qi=document.getElementById("q");
+ if(qi){qi.oninput=function(){q=qi.value;var p=qi.selectionStart;render();var n=document.getElementById("q");n.focus();n.setSelectionRange(p,p)};
+  document.getElementById("fil").onchange=function(e){fil=e.target.value;render()}}
+}
+function v(id){var e=document.getElementById(id);return e?e.value.trim():""}
+function msg(t){var m=document.getElementById("msg");if(m)m.textContent=t}
+function csvText(){
+ var rows=[["OT","Equipo","Cliente","Fecha","Estado","Medida de cierre","Placas","Detalle","Registrado por"]];
+ ots.forEach(function(o){o.hist.forEach(function(h){rows.push([o.ot,o.equipo,o.cliente,h.f,h.estado,h.medida,h.placas,h.nota,h.quien])})});
+ return rows.map(function(r){return r.map(function(c){return'"'+String(c==null?"":c).replace(/"/g,'""')+'"'}).join(";")}).join("\n")}
+
+document.addEventListener("click",function(e){
+ var b=e.target.closest("[data-a]");if(!b)return;var a=b.dataset.a;
+ if(a=="new"){mode="new";render()}
+ else if(a=="back"){mode="list";sel=null;confirmDel=false;render()}
+ else if(a=="open"){sel=b.dataset.id;mode="det";confirmDel=false;render();window.scrollTo(0,0)}
+ else if(a=="create"){
+  var ot=v("f_ot"),eq=v("f_eq");
+  if(!ot||!eq||!v("f_quien")){document.getElementById("err").textContent="Ingresa el número de OT, el equipo y quién registra.";return}
+  setWho(v("f_quien"));
+  var dup=ots.filter(function(x){return String(x.ot).toLowerCase()===ot.toLowerCase()})[0];
+  if(dup){sel=dup.id;mode="det";render();return}
+  var f=v("f_fecha")||hoy();
+  var o={id:"o"+Date.now(),ot:ot,equipo:eq,cliente:v("f_cli"),fecha:f,estado:"Recepción",medida:v("f_med"),placas:v("f_pl"),upd:f,hist:[]};
+  o.hist.push({f:f,estado:"Recepción",medida:o.medida,placas:o.placas,nota:v("f_nota"),quien:v("f_quien")});
+  ots.push(o);persist(o);sel=o.id;mode="det";render();toast("✔ OT guardada")}
+ else if(a=="add"){
+  var o2=find(sel);if(!o2)return;var f2=v("u_fecha")||hoy();
+  if(!v("u_quien")){document.getElementById("uerr").textContent="Indica quién registra este avance.";return}
+  setWho(v("u_quien"));
+  var h={f:f2,estado:v("u_est"),medida:v("u_med"),placas:v("u_pl"),nota:v("u_nota"),quien:v("u_quien")};
+  avance(o2,h,f2)}
+ else if(a=="del"){confirmDel=true;render()}
+ else if(a=="nodel"){confirmDel=false;render()}
+ else if(a=="del2"){var did=sel;ots=ots.filter(function(o){return o.id!==did});if(col)fetch(DB_URL+"/ots/"+did+".json",{method:"DELETE"}).catch(function(){});else save();sel=null;mode="list";confirmDel=false;render()}
+ else if(a=="csv"){
+  try{var bl=new Blob(["\ufeff"+csvText()],{type:"text/csv"});var l=document.createElement("a");l.href=URL.createObjectURL(bl);l.download="registro-ot.csv";l.click();msg("Se intentó descargar el CSV. Si no baja, usa «Copiar respaldo».")}catch(x){msg("No se pudo descargar. Usa «Copiar respaldo».")}}
+ else if(a=="bak"){
+  var j=JSON.stringify(ots);
+  try{navigator.clipboard.writeText(j).then(function(){msg("Respaldo copiado. Pégalo en un archivo o mensaje para guardarlo.")},function(){showBak(j)})}catch(x){showBak(j)}}
+ else if(a=="rest"){
+  var m=document.getElementById("msg");
+  m.innerHTML='<textarea id="rtxt" rows="4" placeholder="Pega aquí el respaldo"></textarea><div class="row"><button class="pri" data-a="rest2">Restaurar</button></div>'}
+ else if(a=="rest2"){
+  try{var d=JSON.parse(v("rtxt"));if(!Array.isArray(d))throw 0;ots=d;if(col)d.forEach(persist);else save();render();msg("Respaldo restaurado.")}catch(x){msg("El texto pegado no es un respaldo válido.")}}
+});
+function showBak(j){var m=document.getElementById("msg");if(m){m.innerHTML='<textarea id="btxt" rows="4" readonly></textarea>';var t=document.getElementById("btxt");t.value=j;t.select()}}
+load();render();
+if(/^https:\/\//.test(DB_URL)){
+ var loc=ots.slice();col=true;var first=true;
+ var sync=function(){pull().then(function(rem){
+  if(first){first=false;loc.forEach(function(o){if(!rem.some(function(r){return r.id===o.id})){rem.push(o);persist(o)}})}
+  ots=rem;live=true;refresh()}).catch(function(){})};
+ sync();setInterval(sync,8000);
+}
+</script>
+</body>
+</html>
