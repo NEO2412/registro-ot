@@ -2,9 +2,15 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<title>Registro de OT – Mantención de equipos</title>
+<title>Registro de OT - Equipos</title>
+<meta name="application-name" content="Registro de OT">
+<meta name="apple-mobile-web-app-title" content="Registro OT">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0f5c78">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap">
@@ -170,8 +176,9 @@ if(/^https:\/\//.test(DB_URL)){
  var sync=function(){pull().then(function(rem){
   if(first){first=false;loc.forEach(function(o){if(!rem.some(function(r){return r.id===o.id})){rem.push(o);persist(o)}})}
   ots=rem;live=true;refresh()}).catch(function(){})};
- sync();setInterval(sync,8000);
+ sync();setInterval(function(){if(!document.hidden)sync()},15000);document.addEventListener("visibilitychange",function(){if(!document.hidden)sync()});
 }
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(function(){});
 </script>
 </body>
 </html>
